@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import axios from "axios";
+import API_BASE from "../services/api";
+
+axios.post(`${API_BASE}/upload-report`, formData)
 
 export default function Landing() {
   const [file, setFile] = useState(null);

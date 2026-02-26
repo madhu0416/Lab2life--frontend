@@ -1,5 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import axios from "axios";
+import API_BASE from "../services/api";
+
+axios.post(`${API_BASE}/upload-report`, formData)
 import { motion } from "framer-motion";
 
 export default function UploadReport() {

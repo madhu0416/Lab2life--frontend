@@ -1,7 +1,10 @@
 import axios from "axios";
 
+const baseURL =
+  process.env.REACT_APP_API_URL || "http://localhost:8000"; // fallback for local dev
+
 const API = axios.create({
-  baseURL: "http://localhost:8000",
+  baseURL,
 });
 
 export default API;
