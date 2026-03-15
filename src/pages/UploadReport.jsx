@@ -1,8 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import axios from "axios";
 import API_BASE from "../services/api";
-
-axios.post(`${API_BASE}/upload-report`, formData)
 import { motion } from "framer-motion";
 
 export default function UploadReport() {
@@ -10,9 +8,9 @@ export default function UploadReport() {
   const [summary, setSummary] = useState("");
   const [loading, setLoading] = useState(false);
   const [language, setLanguage] = useState("en");
-
   const [openLang, setOpenLang] = useState(false);
-  const dropdownRef = useRef();
+
+  const dropdownRef = useRef(null);
 
   const languages = [
     { code: "en", label: "English" },
@@ -29,10 +27,11 @@ export default function UploadReport() {
 
   useEffect(() => {
     const handleClick = (e) => {
-      if (!dropdownRef.current?.contains(e.target)) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setOpenLang(false);
       }
     };
+
     document.addEventListener("mousedown", handleClick);
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
@@ -52,15 +51,21 @@ export default function UploadReport() {
     formData.append("language", language);
 
     setLoading(true);
+
     try {
       const res = await axios.post(
-        "http://127.0.0.1:8000/upload-report",
+        `${API_BASE}/upload-report`,
         formData,
-        { headers: { "Content-Type": "multipart/form-data" } }
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
       );
+
       setSummary(res.data.summary);
     } catch (err) {
-      console.error(err);
+      console.error("Upload error:", err);
       alert("Upload failed!");
     } finally {
       setLoading(false);
@@ -78,13 +83,10 @@ export default function UploadReport() {
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
 
       <div className="relative z-10 px-4 md:px-10 py-10">
-
-        {/* Upload Card */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-4xl mx-auto rounded-3xl border border-white/20 
-          bg-white/10 backdrop-blur-xl p-8 shadow-2xl"
+          className="w-full max-w-4xl mx-auto rounded-3xl border border-white/20 bg-white/10 backdrop-blur-xl p-8 shadow-2xl"
         >
           <h1 className="text-4xl font-bold text-center mb-4">
             Where should we begin your medical summary?
@@ -96,8 +98,6 @@ export default function UploadReport() {
 
           <div className="space-y-6">
             <div className="flex flex-col md:flex-row gap-4">
-
-              {/* File Upload */}
               <input
                 type="file"
                 accept="application/pdf"
@@ -105,19 +105,17 @@ export default function UploadReport() {
                 className="flex-1 bg-white/10 border border-white/30 rounded-xl p-3"
               />
 
-              {/* Custom Language Dropdown */}
               <div ref={dropdownRef} className="relative w-full md:w-56">
                 <button
+                  type="button"
                   onClick={() => setOpenLang(!openLang)}
-                  className="w-full bg-white/10 border border-white/30 
-                  rounded-xl p-3 text-left"
+                  className="w-full bg-white/10 border border-white/30 rounded-xl p-3 text-left"
                 >
                   {languages.find((l) => l.code === language)?.label}
                 </button>
 
                 {openLang && (
-                  <div className="absolute z-50 w-full mt-2 
-                  bg-gray-900 border border-white/20 rounded-xl shadow-lg">
+                  <div className="absolute z-50 w-full mt-2 bg-gray-900 border border-white/20 rounded-xl shadow-lg">
                     {languages.map((lang) => (
                       <div
                         key={lang.code}
@@ -125,8 +123,7 @@ export default function UploadReport() {
                           setLanguage(lang.code);
                           setOpenLang(false);
                         }}
-                        className="px-4 py-2 cursor-pointer 
-                        hover:bg-orange-500 transition"
+                        className="px-4 py-2 cursor-pointer hover:bg-orange-500 transition"
                       >
                         {lang.label}
                       </div>
@@ -139,8 +136,7 @@ export default function UploadReport() {
             <button
               onClick={handleUpload}
               disabled={loading}
-              className="w-full bg-gradient-to-r from-orange-500 to-red-500 
-              py-3 rounded-xl font-semibold text-lg hover:scale-105 transition"
+              className="w-full bg-gradient-to-r from-orange-500 to-red-500 py-3 rounded-xl font-semibold text-lg hover:scale-105 transition"
             >
               {loading ? "Generating Summary..." : "Generate Summary"}
             </button>
@@ -148,21 +144,18 @@ export default function UploadReport() {
 
           {loading && (
             <div className="mt-6 flex justify-center">
-              <div className="animate-spin h-10 w-10 border-4 
-              border-white border-t-transparent rounded-full"></div>
+              <div className="animate-spin h-10 w-10 border-4 border-white border-t-transparent rounded-full"></div>
             </div>
           )}
         </motion.div>
 
-        {/* AI Dashboard */}
         {summary && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="max-w-6xl mx-auto mt-12 space-y-8"
           >
-            <div className="bg-gradient-to-r from-green-500 to-emerald-600 
-            rounded-2xl p-6 shadow-lg">
+            <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-6 shadow-lg">
               <h2 className="text-xl font-semibold">Health Score</h2>
               <p className="text-4xl font-bold mt-2">82 / 100</p>
               <p>Low to Moderate Risk</p>
