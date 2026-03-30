@@ -9,12 +9,12 @@ import UploadReport from "../pages/UploadReport";
 import ReportSummary from "../pages/ReportSummary";
 import AskDoctor from "../pages/AskDoctor";
 import Doctors from "../pages/Doctors";
-import Contact from "../pages/Contact";
 import NotFound from "../pages/NotFound";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import DoctorList from "../pages/DoctorList";
 import Subscription from "../pages/Subscription";
+import MyReports from "../pages/MyReports";
 
 function Layout({ children }) {
   return (
@@ -38,6 +38,7 @@ export default function AppRoutes() {
             </Layout>
           }
         />
+
         <Route
           path="/upload"
           element={
@@ -46,6 +47,7 @@ export default function AppRoutes() {
             </Layout>
           }
         />
+
         <Route
           path="/summary"
           element={
@@ -54,6 +56,7 @@ export default function AppRoutes() {
             </Layout>
           }
         />
+
         <Route
           path="/ask-doctor"
           element={
@@ -62,6 +65,7 @@ export default function AppRoutes() {
             </Layout>
           }
         />
+
         <Route
           path="/doctors"
           element={
@@ -70,14 +74,25 @@ export default function AppRoutes() {
             </Layout>
           }
         />
+
         <Route
-          path="/contact"
+          path="/doctors/:type"
           element={
             <Layout>
-              <Contact />
+              <DoctorList />
             </Layout>
           }
         />
+
+        <Route
+          path="/subscription"
+          element={
+            <Layout>
+              <Subscription />
+            </Layout>
+          }
+        />
+
         <Route
           path="/login"
           element={
@@ -86,6 +101,7 @@ export default function AppRoutes() {
             </Layout>
           }
         />
+
         <Route
           path="/register"
           element={
@@ -95,21 +111,13 @@ export default function AppRoutes() {
           }
         />
         <Route
-          path="/doctors/:type"
-          element={
-            <Layout>
-              <DoctorList />
-            </Layout>
-          }
-        />
-        <Route
-          path="/subscription"
-          element={
-            <Layout>
-              <Subscription />
-            </Layout>
-          }
-        />
+            path="/my-reports"
+            element={
+              <Layout>
+                <MyReports />
+              </Layout>
+            }
+          />
         <Route
           path="*"
           element={

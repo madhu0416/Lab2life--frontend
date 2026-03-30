@@ -61,10 +61,18 @@ export default function UploadReport() {
     setLoading(true);
 
     try {
+      const token = sessionStorage.getItem("lab2life_token");
+
+      const headers = {
+        "Content-Type": "multipart/form-data",
+      };
+
+      if (token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
+
       const response = await API.post("/upload-report", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
+        headers,
       });
 
       const reportData = {

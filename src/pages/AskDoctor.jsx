@@ -12,7 +12,9 @@ export default function AskDoctor() {
   const [loading, setLoading] = useState(false);
 
   const reportSummary = reportData?.summary || "";
-  const patientName = sessionStorage.getItem("lab2life_patient_name") || "Patient";
+  const reportLanguage = reportData?.language || "en";
+  const patientName =
+    sessionStorage.getItem("lab2life_patient_name") || "Patient";
 
   useEffect(() => {
     const token = sessionStorage.getItem("lab2life_token");
@@ -25,6 +27,11 @@ export default function AskDoctor() {
         },
         replace: true,
       });
+      return;
+    }
+
+    if (!reportData) {
+      navigate("/upload");
     }
   }, [navigate, reportData]);
 
@@ -60,6 +67,7 @@ export default function AskDoctor() {
         {
           question: question.trim(),
           summary: reportSummary,
+          language: reportLanguage,
         },
         {
           headers: {
@@ -132,7 +140,8 @@ export default function AskDoctor() {
           <div>
             <h1 className="text-4xl font-bold">Ask Doctor</h1>
             <p className="text-sm text-gray-400 mt-1">
-              Logged in as <span className="text-orange-400">{patientName}</span>
+              Logged in as{" "}
+              <span className="text-orange-400">{patientName}</span>
             </p>
           </div>
 
@@ -144,9 +153,14 @@ export default function AskDoctor() {
           </button>
         </div>
 
-        <p className="text-center text-gray-400 mb-8 max-w-2xl mx-auto">
+        <p className="text-center text-gray-400 mb-2 max-w-2xl mx-auto">
           Ask questions related to your uploaded medical report and get simple,
           patient-friendly guidance.
+        </p>
+
+        <p className="text-center text-sm text-gray-500 mb-8">
+          Response language:{" "}
+          <span className="text-orange-400">{reportLanguage}</span>
         </p>
 
         <div className="space-y-6">
