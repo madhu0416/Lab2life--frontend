@@ -41,9 +41,23 @@ export default function UploadReport() {
   const selectedLanguage =
     languages.find((lang) => lang.code === language)?.label || "English";
 
+  // ✅ Updated file handler (PDF + Image validation)
   const handleFileChange = (e) => {
     const selectedFile = e.target.files?.[0];
+
     if (selectedFile) {
+      const validTypes = [
+        "application/pdf",
+        "image/png",
+        "image/jpeg",
+        "image/jpg",
+      ];
+
+      if (!validTypes.includes(selectedFile.type)) {
+        alert("Only PDF or Image files are allowed.");
+        return;
+      }
+
       setFile(selectedFile);
     }
   };
@@ -126,9 +140,10 @@ export default function UploadReport() {
                   Select Report File
                 </label>
 
+                {/* ✅ Updated accept */}
                 <input
                   type="file"
-                  accept=".pdf"
+                  accept=".pdf,.png,.jpg,.jpeg"
                   onChange={handleFileChange}
                   className="w-full bg-white/10 border border-white/30 rounded-xl p-3 text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-orange-500 file:text-white hover:file:bg-orange-600"
                 />
